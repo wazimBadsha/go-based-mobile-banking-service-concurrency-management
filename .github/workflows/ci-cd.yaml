@@ -23,6 +23,9 @@ jobs:
         run: |
           CGO_ENABLED=0 go build -o "$RUNNER_TEMP/mobbank-api" ./cmd/api
           CGO_ENABLED=0 go build -o "$RUNNER_TEMP/mobbank-batchworker" ./cmd/batchworker
+          CGO_ENABLED=0 go build -o "$RUNNER_TEMP/mobbank-seeder" ./cmd/seeder
+          CGO_ENABLED=0 go build -o "$RUNNER_TEMP/mobbank-stresstest" ./cmd/stresstest
+          CGO_ENABLED=0 go build -o "$RUNNER_TEMP/mobbank-pgdev" ./cmd/pgdev
 
   deploy-sit:
     name: Deploy to SIT
