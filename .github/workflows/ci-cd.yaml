@@ -8,7 +8,7 @@ on:
 
 jobs:
   verify:
-    name: Build, Vet, Race Tests & Vulnerability Check
+    name: Build, Vet & Race Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,8 +21,8 @@ jobs:
         run: go test -v -race -coverprofile=coverage.out ./...
       - name: Build Binaries
         run: |
-          CGO_ENABLED=0 go build ./cmd/api
-          CGO_ENABLED=0 go build ./cmd/batchworker
+          CGO_ENABLED=0 go build -o "$RUNNER_TEMP/mobbank-api" ./cmd/api
+          CGO_ENABLED=0 go build -o "$RUNNER_TEMP/mobbank-batchworker" ./cmd/batchworker
 
   deploy-sit:
     name: Deploy to SIT
