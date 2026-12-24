@@ -1,0 +1,18 @@
+# Compiled binaries & build caches
+bin/
+*.exe
+*.test
+coverage.out
+
+# Node / Playwright caches (keep e2e/package.json, lockfile, specs, and evidence/)
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
+
+# Local environment & editor files
+.env
+.env.local
+.DS_Store
+.vscode/
+.idea/
+*.log.tmp

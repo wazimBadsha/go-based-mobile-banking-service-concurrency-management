@@ -1,0 +1,135 @@
+=== RUN   TestPostgres16_LiveBankingInvariants
+The files belonging to this database system will be owned by user "spark".
+This user must also own the server process.
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/mobbank-pg-1798121942425796953/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Etc/UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    /tmp/mobbank-pg-1798121942425796953/bin/pg_ctl -D /tmp/mobbank-pg-1798121942425796953/data -l logfile start
+
+waiting for server to start....2026-12-24 14:19:17.792 UTC [11081] LOG:  starting PostgreSQL 16.4 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-24 14:19:17.792 UTC [11081] LOG:  listening on IPv6 address "::1", port 54339
+2026-12-24 14:19:17.792 UTC [11081] LOG:  listening on IPv4 address "127.0.0.1", port 54339
+2026-12-24 14:19:17.792 UTC [11081] LOG:  listening on Unix socket "/tmp/.s.PGSQL.54339"
+2026-12-24 14:19:17.794 UTC [11084] LOG:  database system was shut down at 2026-12-24 14:19:17 UTC
+2026-12-24 14:19:17.796 UTC [11081] LOG:  database system is ready to accept connections
+ done
+server started
+2026-12-24 14:19:18.005 UTC [11094] ERROR:  duplicate key value violates unique constraint "transfers_idempotency_key_key"
+2026-12-24 14:19:18.005 UTC [11094] DETAIL:  Key (idempotency_key)=(pg-race-key-001) already exists.
+2026-12-24 14:19:18.005 UTC [11094] STATEMENT:  
+			INSERT INTO transfers (id, idempotency_key, request_hash, from_account_id, to_account_id, amount_paise, currency, status, created_at, updated_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		
+2026-12-24 14:19:18.008 UTC [11095] ERROR:  duplicate key value violates unique constraint "transfers_idempotency_key_key"
+2026-12-24 14:19:18.008 UTC [11095] DETAIL:  Key (idempotency_key)=(pg-race-key-001) already exists.
+2026-12-24 14:19:18.008 UTC [11095] STATEMENT:  
+			INSERT INTO transfers (id, idempotency_key, request_hash, from_account_id, to_account_id, amount_paise, currency, status, created_at, updated_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		
+2026-12-24 14:19:18.013 UTC [11097] ERROR:  duplicate key value violates unique constraint "transfers_idempotency_key_key"
+2026-12-24 14:19:18.013 UTC [11097] DETAIL:  Key (idempotency_key)=(pg-race-key-001) already exists.
+2026-12-24 14:19:18.013 UTC [11097] STATEMENT:  
+			INSERT INTO transfers (id, idempotency_key, request_hash, from_account_id, to_account_id, amount_paise, currency, status, created_at, updated_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		
+2026-12-24 14:19:18.014 UTC [11098] ERROR:  duplicate key value violates unique constraint "transfers_idempotency_key_key"
+2026-12-24 14:19:18.014 UTC [11098] DETAIL:  Key (idempotency_key)=(pg-race-key-001) already exists.
+2026-12-24 14:19:18.014 UTC [11098] STATEMENT:  
+			INSERT INTO transfers (id, idempotency_key, request_hash, from_account_id, to_account_id, amount_paise, currency, status, created_at, updated_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		
+2026-12-24 14:19:18.015 UTC [11092] ERROR:  duplicate key value violates unique constraint "transfers_idempotency_key_key"
+2026-12-24 14:19:18.015 UTC [11092] DETAIL:  Key (idempotency_key)=(pg-race-key-001) already exists.
+2026-12-24 14:19:18.015 UTC [11092] STATEMENT:  
+			INSERT INTO transfers (id, idempotency_key, request_hash, from_account_id, to_account_id, amount_paise, currency, status, created_at, updated_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		
+2026-12-24 14:19:18.016 UTC [11093] ERROR:  duplicate key value violates unique constraint "transfers_idempotency_key_key"
+2026-12-24 14:19:18.016 UTC [11093] DETAIL:  Key (idempotency_key)=(pg-race-key-001) already exists.
+2026-12-24 14:19:18.016 UTC [11093] STATEMENT:  
+			INSERT INTO transfers (id, idempotency_key, request_hash, from_account_id, to_account_id, amount_paise, currency, status, created_at, updated_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		
+2026-12-24 14:19:18.017 UTC [11096] ERROR:  duplicate key value violates unique constraint "transfers_idempotency_key_key"
+2026-12-24 14:19:18.017 UTC [11096] DETAIL:  Key (idempotency_key)=(pg-race-key-001) already exists.
+2026-12-24 14:19:18.017 UTC [11096] STATEMENT:  
+			INSERT INTO transfers (id, idempotency_key, request_hash, from_account_id, to_account_id, amount_paise, currency, status, created_at, updated_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		
+2026-12-24 14:19:18.018 UTC [11099] ERROR:  duplicate key value violates unique constraint "transfers_idempotency_key_key"
+2026-12-24 14:19:18.018 UTC [11099] DETAIL:  Key (idempotency_key)=(pg-race-key-001) already exists.
+2026-12-24 14:19:18.018 UTC [11099] STATEMENT:  
+			INSERT INTO transfers (id, idempotency_key, request_hash, from_account_id, to_account_id, amount_paise, currency, status, created_at, updated_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		
+2026-12-24 14:19:18.020 UTC [11100] ERROR:  duplicate key value violates unique constraint "transfers_idempotency_key_key"
+2026-12-24 14:19:18.020 UTC [11100] DETAIL:  Key (idempotency_key)=(pg-race-key-001) already exists.
+2026-12-24 14:19:18.020 UTC [11100] STATEMENT:  
+			INSERT INTO transfers (id, idempotency_key, request_hash, from_account_id, to_account_id, amount_paise, currency, status, created_at, updated_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		
+2026-12-24 14:19:18.021 UTC [11102] ERROR:  duplicate key value violates unique constraint "transfers_idempotency_key_key"
+2026-12-24 14:19:18.021 UTC [11102] DETAIL:  Key (idempotency_key)=(pg-race-key-001) already exists.
+2026-12-24 14:19:18.021 UTC [11102] STATEMENT:  
+			INSERT INTO transfers (id, idempotency_key, request_hash, from_account_id, to_account_id, amount_paise, currency, status, created_at, updated_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		
+2026-12-24 14:19:18.022 UTC [11103] ERROR:  duplicate key value violates unique constraint "transfers_idempotency_key_key"
+2026-12-24 14:19:18.022 UTC [11103] DETAIL:  Key (idempotency_key)=(pg-race-key-001) already exists.
+2026-12-24 14:19:18.022 UTC [11103] STATEMENT:  
+			INSERT INTO transfers (id, idempotency_key, request_hash, from_account_id, to_account_id, amount_paise, currency, status, created_at, updated_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		
+2026-12-24 14:19:18.022 UTC [11105] ERROR:  duplicate key value violates unique constraint "transfers_idempotency_key_key"
+2026-12-24 14:19:18.022 UTC [11105] DETAIL:  Key (idempotency_key)=(pg-race-key-001) already exists.
+2026-12-24 14:19:18.022 UTC [11105] STATEMENT:  
+			INSERT INTO transfers (id, idempotency_key, request_hash, from_account_id, to_account_id, amount_paise, currency, status, created_at, updated_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		
+2026-12-24 14:19:18.024 UTC [11101] ERROR:  duplicate key value violates unique constraint "transfers_idempotency_key_key"
+2026-12-24 14:19:18.024 UTC [11101] DETAIL:  Key (idempotency_key)=(pg-race-key-001) already exists.
+2026-12-24 14:19:18.024 UTC [11101] STATEMENT:  
+			INSERT INTO transfers (id, idempotency_key, request_hash, from_account_id, to_account_id, amount_paise, currency, status, created_at, updated_at)
+			VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+		
+waiting for server to shut down....2026-12-24 14:19:18.125 UTC [11081] LOG:  received fast shutdown request
+2026-12-24 14:19:18.125 UTC [11081] LOG:  aborting any active transactions
+2026-12-24 14:19:18.126 UTC [11102] FATAL:  terminating connection due to administrator command
+2026-12-24 14:19:18.126 UTC [11099] FATAL:  terminating connection due to administrator command
+2026-12-24 14:19:18.127 UTC [11089] FATAL:  terminating connection due to administrator command
+2026-12-24 14:19:18.127 UTC [11109] FATAL:  terminating connection due to administrator command
+2026-12-24 14:19:18.128 UTC [11081] LOG:  background worker "logical replication launcher" (PID 11087) exited with exit code 1
+2026-12-24 14:19:18.129 UTC [11082] LOG:  shutting down
+2026-12-24 14:19:18.129 UTC [11082] LOG:  checkpoint starting: shutdown immediate
+2026-12-24 14:19:18.137 UTC [11082] LOG:  checkpoint complete: wrote 982 buffers (6.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.007 s, sync=0.001 s, total=0.008 s; sync files=328, longest=0.001 s, average=0.000 s; distance=4499 kB, estimate=4499 kB; lsn=0/1943750, redo lsn=0/1943750
+2026-12-24 14:19:18.140 UTC [11081] LOG:  database system is shut down
+ done
+server stopped
+--- PASS: TestPostgres16_LiveBankingInvariants (15.85s)
+PASS
+coverage: 32.2% of statements in ./internal/...
+ok  	github.com/badhusha/mobbank-core/tests	16.873s	coverage: 32.2% of statements in ./internal/...

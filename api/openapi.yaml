@@ -1,0 +1,127 @@
+openapi: 3.0.3
+info:
+  title: MobBank Core API
+  version: 1.0.0
+  description: Resilient Mobile Banking Transaction & Batch Settlement Service (Go + PostgreSQL)
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/v1/transfers:
+    post:
+      summary: Execute an idempotent mobile banking fund transfer
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransferRequest'
+      responses:
+        '201':
+          description: Transfer created and settled (or queued for reconciliation)
+        '200':
+          description: Idempotent replay of an existing transfer
+        '409':
+          description: Idempotency key reused with a different request payload
+        '422':
+          description: Insufficient funds or validation failure
+        '503':
+          description: Downstream circuit breaker open
+  /api/v1/transfers/{id}:
+    get:
+      summary: Get transfer status by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Transfer record
+        '404':
+          description: Transfer not found
+  /api/v1/accounts/{id}/balance:
+    get:
+      summary: Get account balance and currency
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Account balance
+        '404':
+          description: Account not found
+  /api/v1/batches:
+    post:
+      summary: Submit a concurrent batch of transfers
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchRequest'
+      responses:
+        '200':
+          description: Batch execution summary
+  /healthz:
+    get:
+      summary: Liveness probe
+      responses:
+        '200':
+          description: Service alive
+  /readyz:
+    get:
+      summary: Readiness probe (checks storage connectivity)
+      responses:
+        '200':
+          description: Service ready
+        '503':
+          description: Storage unavailable
+  /metrics:
+    get:
+      summary: Prometheus-format operational metrics
+      responses:
+        '200':
+          description: Plain-text Prometheus metrics
+components:
+  schemas:
+    TransferRequest:
+      type: object
+      required: [from_account_id, to_account_id, amount_paise, currency]
+      properties:
+        from_account_id:
+          type: string
+          example: ACC-1001
+        to_account_id:
+          type: string
+          example: ACC-1002
+        amount_paise:
+          type: integer
+          format: int64
+          example: 50000
+        currency:
+          type: string
+          example: INR
+    BatchRequest:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            allOf:
+              - $ref: '#/components/schemas/TransferRequest'
+              - type: object
+                required: [idempotency_key]
+                properties:
+                  idempotency_key:
+                    type: string

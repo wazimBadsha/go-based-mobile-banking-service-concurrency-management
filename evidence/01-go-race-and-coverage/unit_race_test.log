@@ -1,0 +1,23 @@
+=== RUN   TestIdempotency_100ConcurrentIdenticalRequests
+--- PASS: TestIdempotency_100ConcurrentIdenticalRequests (0.00s)
+=== RUN   TestIdempotency_PayloadMismatchRejected
+--- PASS: TestIdempotency_PayloadMismatchRejected (0.00s)
+=== RUN   TestConcurrentDebits_NoOverdraft
+--- PASS: TestConcurrentDebits_NoOverdraft (0.00s)
+=== RUN   TestDownstreamTimeout_MarksUnknownAndReconciles
+--- PASS: TestDownstreamTimeout_MarksUnknownAndReconciles (0.00s)
+=== RUN   TestDownstreamFailure_ReversesBalance
+--- PASS: TestDownstreamFailure_ReversesBalance (0.00s)
+=== RUN   TestCircuitBreaker_OpensAndRecovers
+--- PASS: TestCircuitBreaker_OpensAndRecovers (0.04s)
+=== RUN   TestBoundedWorkerPool_RespectsMaxWorkers
+--- PASS: TestBoundedWorkerPool_RespectsMaxWorkers (0.02s)
+=== RUN   TestHTTPAPI_EndToEndIdempotencyAndOutbox
+--- PASS: TestHTTPAPI_EndToEndIdempotencyAndOutbox (0.01s)
+=== RUN   TestHTTPAPI_AllEndpointsAndErrorStatuses
+--- PASS: TestHTTPAPI_AllEndpointsAndErrorStatuses (0.01s)
+=== RUN   TestBidirectionalTransfers_NoDeadlockZeroDrift
+--- PASS: TestBidirectionalTransfers_NoDeadlockZeroDrift (0.06s)
+PASS
+coverage: 90.1% of statements in ./internal/...
+ok  	github.com/badhusha/mobbank-core/tests	1.167s	coverage: 90.1% of statements in ./internal/...

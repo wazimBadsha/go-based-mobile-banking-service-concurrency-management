@@ -1,0 +1,19 @@
+
+Running 8 tests using 1 worker
+
+  ✓  1 mobbank.e2e.spec.ts:12:7 › MobBank Core — Enterprise End-to-End Verification Suite (Live PostgreSQL 16 + BatchWorker) › 01. Health probes, initial dashboard render, and seeded account balances (2.3s)
+  ✓  2 mobbank.e2e.spec.ts:31:7 › MobBank Core — Enterprise End-to-End Verification Suite (Live PostgreSQL 16 + BatchWorker) › 02. Execute idempotent fund transfer (201 Created) and verify exact paise balance update (1.1s)
+  ✓  3 mobbank.e2e.spec.ts:45:7 › MobBank Core — Enterprise End-to-End Verification Suite (Live PostgreSQL 16 + BatchWorker) › 03. Identical idempotency replay returns 200 OK with X-Idempotent-Replay and zero double-debit (919ms)
+  ✓  4 mobbank.e2e.spec.ts:59:7 › MobBank Core — Enterprise End-to-End Verification Suite (Live PostgreSQL 16 + BatchWorker) › 04. Tampered payload with reused idempotency key is rejected with 409 Conflict (879ms)
+  ✓  5 mobbank.e2e.spec.ts:71:7 › MobBank Core — Enterprise End-to-End Verification Suite (Live PostgreSQL 16 + BatchWorker) › 05. Insufficient balance overdraft attempt is rejected with 422 Unprocessable Entity (824ms)
+  ✓  6 mobbank.e2e.spec.ts:82:7 › MobBank Core — Enterprise End-to-End Verification Suite (Live PostgreSQL 16 + BatchWorker) › 06. Lookup persisted transfer via GET /api/v1/transfers/{id} (1.2s)
+  ✓  7 mobbank.e2e.spec.ts:96:7 › MobBank Core — Enterprise End-to-End Verification Suite (Live PostgreSQL 16 + BatchWorker) › 07. Execute concurrent bulk batch payout via POST /api/v1/batches (893ms)
+  ✓  8 mobbank.e2e.spec.ts:108:7 › MobBank Core — Enterprise End-to-End Verification Suite (Live PostgreSQL 16 + BatchWorker) › 08. Verify live Prometheus /metrics counters match executed workload (821ms)
+
+  8 passed (11.1s)
+
+To open last HTML report run:
+
+  npx playwright show-report ../evidence/03-playwright-e2e/html-report
+
+

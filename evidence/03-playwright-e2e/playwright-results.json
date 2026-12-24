@@ -1,0 +1,347 @@
+{
+  "config": {
+    "configFile": "/working_dir/c_65845d387424f35b/artifacts/file_generation/ttl=63d/intermediate/sandbox/hdfc-nextgen-golang-handoff/e2e/playwright.config.ts",
+    "rootDir": "/working_dir/c_65845d387424f35b/artifacts/file_generation/ttl=63d/intermediate/sandbox/hdfc-nextgen-golang-handoff/e2e/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "../evidence/03-playwright-e2e/html-report",
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../evidence/03-playwright-e2e/playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 15000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/working_dir/c_65845d387424f35b/artifacts/file_generation/ttl=63d/intermediate/sandbox/hdfc-nextgen-golang-handoff/e2e/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "",
+        "name": "",
+        "testDir": "/working_dir/c_65845d387424f35b/artifacts/file_generation/ttl=63d/intermediate/sandbox/hdfc-nextgen-golang-handoff/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "version": "1.48.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "mobbank.e2e.spec.ts",
+      "file": "mobbank.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "MobBank Core — Enterprise End-to-End Verification Suite (Live PostgreSQL 16 + BatchWorker)",
+          "file": "mobbank.e2e.spec.ts",
+          "line": 11,
+          "column": 15,
+          "specs": [
+            {
+              "title": "01. Health probes, initial dashboard render, and seeded account balances",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 2281,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-24T14:21:07.030Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "235af1b1e2954111ac0f-1d1dd5e5323b5ab4bdf2",
+              "file": "mobbank.e2e.spec.ts",
+              "line": 12,
+              "column": 7
+            },
+            {
+              "title": "02. Execute idempotent fund transfer (201 Created) and verify exact paise balance update",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 1108,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-24T14:21:09.911Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "235af1b1e2954111ac0f-f4c3e1ed5165ded1f16f",
+              "file": "mobbank.e2e.spec.ts",
+              "line": 31,
+              "column": 7
+            },
+            {
+              "title": "03. Identical idempotency replay returns 200 OK with X-Idempotent-Replay and zero double-debit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 919,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-24T14:21:11.028Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "235af1b1e2954111ac0f-9f0cc37a5520343f6e0b",
+              "file": "mobbank.e2e.spec.ts",
+              "line": 45,
+              "column": 7
+            },
+            {
+              "title": "04. Tampered payload with reused idempotency key is rejected with 409 Conflict",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 879,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-24T14:21:11.954Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "235af1b1e2954111ac0f-7a62ca96c0a65d177e2e",
+              "file": "mobbank.e2e.spec.ts",
+              "line": 59,
+              "column": 7
+            },
+            {
+              "title": "05. Insufficient balance overdraft attempt is rejected with 422 Unprocessable Entity",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 824,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-24T14:21:12.841Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "235af1b1e2954111ac0f-ea838a7153bc797595cd",
+              "file": "mobbank.e2e.spec.ts",
+              "line": 71,
+              "column": 7
+            },
+            {
+              "title": "06. Lookup persisted transfer via GET /api/v1/transfers/{id}",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 1228,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-24T14:21:13.684Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "235af1b1e2954111ac0f-ad9a436ae7e2e255a722",
+              "file": "mobbank.e2e.spec.ts",
+              "line": 82,
+              "column": 7
+            },
+            {
+              "title": "07. Execute concurrent bulk batch payout via POST /api/v1/batches",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 893,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-24T14:21:14.919Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "235af1b1e2954111ac0f-a61d5d94290eaa7acb5b",
+              "file": "mobbank.e2e.spec.ts",
+              "line": 96,
+              "column": 7
+            },
+            {
+              "title": "08. Verify live Prometheus /metrics counters match executed workload",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 821,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-24T14:21:15.822Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "235af1b1e2954111ac0f-186107ebcbf7babc668e",
+              "file": "mobbank.e2e.spec.ts",
+              "line": 108,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T14:21:06.020Z",
+    "duration": 11099.471000000001,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

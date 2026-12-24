@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MobBank Core — Enterprise Banking Operations Console</title>
+<style>
+  :root {
+    --navy: #003366;
+    --blue: #004c8f;
+    --red: #d9232e;
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --border: #d9e1ea;
+    --text: #162231;
+    --muted: #5a6a7e;
+    --ok-bg: #e6f6ec;
+    --ok-fg: #137333;
+    --warn-bg: #fef7e0;
+    --warn-fg: #b06000;
+    --err-bg: #fce8e6;
+    --err-fg: #c5221f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: #fff;
+    padding: 18px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid var(--red);
+  }
+  header h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.2px; }
+  header p { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+  .probes { display: flex; gap: 10px; align-items: center; }
+  .pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+  .pill.ok { background: #137333; border-color: #34a853; }
+  .pill.err { background: #c5221f; border-color: #ea4335; }
+  main { max-width: 1240px; margin: 22px auto; padding: 0 20px 40px; display: grid; gap: 20px; }
+  .grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(16, 34, 58, 0.05);
+  }
+  .card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #edf1f5;
+  }
+  .card-head h2 { font-size: 15px; font-weight: 700; color: var(--navy); }
+  .accounts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .acct-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    background: #fafcfe;
+  }
+  .acct-id { font-size: 12px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 0.4px; }
+  .acct-inr { font-size: 22px; font-weight: 700; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  .acct-meta { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-size: 12px; font-weight: 600; color: var(--muted); }
+  input, select, textarea {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--text);
+  }
+  textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; min-height: 110px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  button {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: opacity 0.15s ease;
+  }
+  button:hover { opacity: 0.9; }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-secondary { background: #e8eef5; color: var(--navy); border-color: #c7d5e4; }
+  .btn-warn { background: var(--warn-bg); color: var(--warn-fg); border-color: #f3d284; }
+  .btn-danger { background: var(--err-bg); color: var(--err-fg); border-color: #f2b8b5; }
+  .resp-box {
+    margin-top: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    overflow-x: auto;
+  }
+  .status-bar { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+  .badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .badge-ok { background: var(--ok-bg); color: var(--ok-fg); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn-fg); }
+  .badge-err { background: var(--err-bg); color: var(--err-fg); }
+  .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 12px; }
+  .kpi {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #fafcfe;
+  }
+  .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .kpi-val { font-size: 20px; font-weight: 700; color: var(--navy); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  pre { white-space: pre-wrap; word-break: break-word; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>MobBank Core — Enterprise Banking Operations Console</h1>
+    <p>Go 1.22 · Strict Integer-Paise Double-Entry Ledger · Idempotent Gateway · Bounded Worker Pool</p>
+  </div>
+  <div class="probes">
+    <span id="health-pill" data-testid="health-pill" class="pill">healthz: checking...</span>
+    <span id="ready-pill" data-testid="ready-pill" class="pill">readyz: checking...</span>
+  </div>
+</header>
+
+<main>
+  <section class="card">
+    <div class="card-head">
+      <h2>Live Account Balances (Integer Paise Precision)</h2>
+      <button id="refresh-balances-btn" data-testid="refresh-balances-btn" class="btn-secondary" onclick="loadBalances()">Refresh Balances</button>
+    </div>
+    <div class="accounts-grid" id="accounts-grid" data-testid="accounts-grid"></div>
+  </section>
+
+  <div class="grid-2">
+    <section class="card">
+      <div class="card-head">
+        <h2>Idempotent Fund Transfer Gateway (POST /api/v1/transfers)</h2>
+      </div>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="idem-key">Idempotency-Key Header</label>
+          <input id="idem-key" data-testid="idem-key" value="hdfc-e2e-transfer-001" />
+        </div>
+        <div class="field">
+          <label for="from-acc">From Account</label>
+          <select id="from-acc" data-testid="from-acc">
+            <option value="ACC-1001" selected>ACC-1001</option>
+            <option value="ACC-1002">ACC-1002</option>
+            <option value="ACC-1003">ACC-1003</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="to-acc">To Account</label>
+          <select id="to-acc" data-testid="to-acc">
+            <option value="ACC-1001">ACC-1001</option>
+            <option value="ACC-1002" selected>ACC-1002</option>
+            <option value="ACC-1003">ACC-1003</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="amount-paise">Amount (Paise, ₹1 = 100 paise)</label>
+          <input id="amount-paise" data-testid="amount-paise" type="number" value="500000" />
+        </div>
+        <div class="field">
+          <label for="currency">Currency</label>
+          <input id="currency" data-testid="currency" value="INR" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button data-testid="submit-transfer-btn" class="btn-primary" onclick="executeTransfer()">Execute Transfer</button>
+        <button data-testid="replay-transfer-btn" class="btn-secondary" onclick="executeTransfer()">Replay Identical Key</button>
+        <button data-testid="tamper-transfer-btn" class="btn-warn" onclick="tamperAndReplay()">Tamper Payload (409 Test)</button>
+        <button data-testid="overdraft-transfer-btn" class="btn-danger" onclick="testOverdraft()">Test Overdraft (422)</button>
+      </div>
+      <div class="resp-box" data-testid="transfer-response">
+        <div class="status-bar" id="transfer-status-bar" data-testid="transfer-status-bar">
+          <span class="badge badge-ok">READY</span>
+        </div>
+        <pre id="transfer-json" data-testid="transfer-json">Awaiting request...</pre>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Transfer Lookup &amp; Concurrent Batch Payouts</h2>
+      </div>
+      <div class="field">
+        <label for="lookup-id">Transfer ID (GET /api/v1/transfers/{id})</label>
+        <div style="display:flex; gap:8px;">
+          <input id="lookup-id" data-testid="lookup-id" style="flex:1;" placeholder="TXN-..." />
+          <button data-testid="lookup-transfer-btn" class="btn-secondary" onclick="lookupTransfer()">Lookup</button>
+        </div>
+      </div>
+      <div class="resp-box" style="margin-bottom:16px;" data-testid="lookup-response">
+        <pre id="lookup-json" data-testid="lookup-json">No transfer queried yet.</pre>
+      </div>
+
+      <div class="field">
+        <label for="batch-payload">Bulk Payout Payload (POST /api/v1/batches)</label>
+        <textarea id="batch-payload" data-testid="batch-payload">[
+  {"idempotency_key":"batch-e2e-1","from_account_id":"ACC-1001","to_account_id":"ACC-1002","amount_paise":10000,"currency":"INR"},
+  {"idempotency_key":"batch-e2e-2","from_account_id":"ACC-1001","to_account_id":"ACC-1003","amount_paise":20000,"currency":"INR"},
+  {"idempotency_key":"batch-e2e-3","from_account_id":"ACC-1002","to_account_id":"ACC-1003","amount_paise":15000,"currency":"INR"}
+]</textarea>
+      </div>
+      <div class="btn-row">
+        <button data-testid="submit-batch-btn" class="btn-primary" onclick="executeBatch()">Execute Concurrent Batch</button>
+      </div>
+      <div class="resp-box" data-testid="batch-response">
+        <pre id="batch-json" data-testid="batch-json">Awaiting batch submission...</pre>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h2>Live Prometheus Telemetry (/metrics)</h2>
+      <button data-testid="refresh-metrics-btn" class="btn-secondary" onclick="loadMetrics()">Refresh Telemetry</button>
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Transfers Total</div><div class="kpi-val" id="m-total" data-testid="m-total">0</div></div>
+      <div class="kpi"><div class="kpi-label">Succeeded</div><div class="kpi-val" id="m-succeeded" data-testid="m-succeeded">0</div></div>
+      <div class="kpi"><div class="kpi-label">Idempotent Replays</div><div class="kpi-val" id="m-replayed" data-testid="m-replayed">0</div></div>
+      <div class="kpi"><div class="kpi-label">Failed / Reversed</div><div class="kpi-val" id="m-failed" data-testid="m-failed">0</div></div>
+      <div class="kpi"><div class="kpi-label">Batch Items Processed</div><div class="kpi-val" id="m-batch" data-testid="m-batch">0</div></div>
+    </div>
+    <div class="resp-box">
+      <pre id="metrics-raw" data-testid="metrics-raw">Loading /metrics...</pre>
+    </div>
+  </section>
+</main>
+
+<script>
+const ACCOUNTS = ['ACC-1001', 'ACC-1002', 'ACC-1003'];
+
+function formatINR(paise) {
+  return '₹' + (paise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+async function checkProbes() {
+  try {
+    const h = await fetch('/healthz');
+    const hp = document.getElementById('health-pill');
+    hp.textContent = 'healthz: ' + (h.ok ? 'ALIVE (200)' : 'FAIL');
+    hp.className = 'pill ' + (h.ok ? 'ok' : 'err');
+  } catch (e) {}
+  try {
+    const r = await fetch('/readyz');
+    const rp = document.getElementById('ready-pill');
+    rp.textContent = 'readyz: ' + (r.ok ? 'READY (200)' : 'NOT READY');
+    rp.className = 'pill ' + (r.ok ? 'ok' : 'err');
+  } catch (e) {}
+}
+
+async function loadBalances() {
+  const grid = document.getElementById('accounts-grid');
+  const cards = [];
+  for (const id of ACCOUNTS) {
+    const res = await fetch('/api/v1/accounts/' + id + '/balance');
+    const data = await res.json();
+    cards.push(`
+      <div class="acct-box" data-testid="acct-${id}">
+        <div class="acct-id">${data.id}</div>
+        <div class="acct-inr" data-testid="bal-inr-${id}">${formatINR(data.balance_paise)}</div>
+        <div class="acct-meta" data-testid="bal-paise-${id}">${data.balance_paise} paise · v${data.version}</div>
+      </div>
+    `);
+  }
+  grid.innerHTML = cards.join('');
+}
+
+async function sendTransfer(key, from, to, amount, currency) {
+  const res = await fetch('/api/v1/transfers', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': key },
+    body: JSON.stringify({ from_account_id: from, to_account_id: to, amount_paise: Number(amount), currency })
+  });
+  const replay = res.headers.get('X-Idempotent-Replay');
+  const reqId = res.headers.get('X-Request-ID') || '';
+  const data = await res.json();
+  const bar = document.getElementById('transfer-status-bar');
+  const cls = res.status < 300 ? 'badge-ok' : (res.status === 409 ? 'badge-warn' : 'badge-err');
+  let badges = `<span class="badge ${cls}" data-testid="http-status-badge">HTTP ${res.status}</span>`;
+  if (replay === 'true') {
+    badges += `<span class="badge badge-warn" data-testid="replay-badge">X-Idempotent-Replay: true</span>`;
+  }
+  badges += `<span class="badge badge-ok" style="background:#1e293b;color:#94a3b8;">ReqID: ${reqId}</span>`;
+  bar.innerHTML = badges;
+  document.getElementById('transfer-json').textContent = JSON.stringify(data, null, 2);
+  if (data.id) {
+    document.getElementById('lookup-id').value = data.id;
+  }
+  await loadBalances();
+  await loadMetrics();
+}
+
+async function executeTransfer() {
+  await sendTransfer(
+    document.getElementById('idem-key').value,
+    document.getElementById('from-acc').value,
+    document.getElementById('to-acc').value,
+    document.getElementById('amount-paise').value,
+    document.getElementById('currency').value
+  );
+}
+
+async function tamperAndReplay() {
+  const current = Number(document.getElementById('amount-paise').value);
+  await sendTransfer(
+    document.getElementById('idem-key').value,
+    document.getElementById('from-acc').value,
+    document.getElementById('to-acc').value,
+    current + 10000,
+    document.getElementById('currency').value
+  );
+}
+
+async function testOverdraft() {
+  await sendTransfer(
+    'hdfc-e2e-overdraft-' + Date.now(),
+    'ACC-1003',
+    'ACC-1002',
+    999999999999,
+    'INR'
+  );
+}
+
+async function lookupTransfer() {
+  const id = document.getElementById('lookup-id').value.trim();
+  if (!id) return;
+  const res = await fetch('/api/v1/transfers/' + encodeURIComponent(id));
+  const data = await res.json();
+  document.getElementById('lookup-json').textContent = `HTTP ${res.status}\n` + JSON.stringify(data, null, 2);
+}
+
+async function executeBatch() {
+  const items = JSON.parse(document.getElementById('batch-payload').value);
+  const res = await fetch('/api/v1/batches', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items })
+  });
+  const data = await res.json();
+  document.getElementById('batch-json').textContent = `HTTP ${res.status}\n` + JSON.stringify(data, null, 2);
+  await loadBalances();
+  await loadMetrics();
+}
+
+async function loadMetrics() {
+  const res = await fetch('/metrics');
+  const text = await res.text();
+  document.getElementById('metrics-raw').textContent = text;
+  const getMetric = (name) => {
+    const m = text.match(new RegExp('^' + name + '\\s+(\\d+)', 'm'));
+    return m ? m[1] : '0';
+  };
+  document.getElementById('m-total').textContent = getMetric('mobbank_transfers_total');
+  document.getElementById('m-succeeded').textContent = getMetric('mobbank_transfers_succeeded_total');
+  document.getElementById('m-replayed').textContent = getMetric('mobbank_transfers_replayed_total');
+  document.getElementById('m-failed').textContent = getMetric('mobbank_transfers_failed_total');
+  document.getElementById('m-batch').textContent = getMetric('mobbank_batch_items_processed_total');
+}
+
+checkProbes();
+loadBalances();
+loadMetrics();
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+The files belonging to this database system will be owned by user "spark".
+This user must also own the server process.
+
+The database cluster will be initialized with this locale configuration:
+  provider:    libc
+  LC_COLLATE:  C
+  LC_CTYPE:    C.UTF-8
+  LC_MESSAGES: C
+  LC_MONETARY: C
+  LC_NUMERIC:  C
+  LC_TIME:     C
+The default database encoding has accordingly been set to "UTF8".
+The default text search configuration will be set to "english".
+
+Data page checksums are disabled.
+
+creating directory /tmp/mobbank-pgdev-1798122034292008256/data ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default max_connections ... 100
+selecting default shared_buffers ... 128MB
+selecting default time zone ... Etc/UTC
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    /tmp/mobbank-pgdev-1798122034292008256/bin/pg_ctl -D /tmp/mobbank-pgdev-1798122034292008256/data -l logfile start
+
+waiting for server to start....2026-12-24 14:20:35.953 UTC [11297] LOG:  starting PostgreSQL 16.4 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+2026-12-24 14:20:35.953 UTC [11297] LOG:  listening on IPv6 address "::1", port 54340
+2026-12-24 14:20:35.953 UTC [11297] LOG:  listening on IPv4 address "127.0.0.1", port 54340
+2026-12-24 14:20:35.953 UTC [11297] LOG:  listening on Unix socket "/tmp/.s.PGSQL.54340"
+2026-12-24 14:20:35.955 UTC [11300] LOG:  database system was shut down at 2026-12-24 14:20:35 UTC
+2026-12-24 14:20:35.957 UTC [11297] LOG:  database system is ready to accept connections
+ done
+server started
+PostgreSQL 16 ready at postgres://postgres:postgres@127.0.0.1:54340/mobbank?sslmode=disable
+Shutting down PostgreSQL 16 cleanly...
+2026-12-24 14:20:59.700 UTC [11298] LOG:  checkpoints are occurring too frequently (24 seconds apart)
+2026-12-24 14:20:59.700 UTC [11298] HINT:  Consider increasing the configuration parameter "max_wal_size".
+2026-12-24 14:20:59.702 UTC [11298] LOG:  checkpoint starting: wal
+waiting for server to shut down....2026-12-24 14:21:35.764 UTC [11297] LOG:  received fast shutdown request
+2026-12-24 14:21:35.764 UTC [11297] LOG:  aborting any active transactions
+2026-12-24 14:21:35.764 UTC [11305] FATAL:  terminating connection due to administrator command
+2026-12-24 14:21:35.767 UTC [11297] LOG:  background worker "logical replication launcher" (PID 11303) exited with exit code 1
+2026-12-24 14:21:35.807 UTC [11298] LOG:  checkpoint complete: wrote 9870 buffers (60.2%); 0 WAL file(s) added, 0 removed, 33 recycled; write=36.103 s, sync=0.002 s, total=36.108 s; sync files=328, longest=0.001 s, average=0.001 s; distance=537929 kB, estimate=537929 kB; lsn=0/2ABC88A8, redo lsn=0/22230C78
+2026-12-24 14:21:35.808 UTC [11298] LOG:  shutting down
+2026-12-24 14:21:35.808 UTC [11298] LOG:  checkpoint starting: shutdown immediate
+2026-12-24 14:21:35.963 UTC [11298] LOG:  checkpoint complete: wrote 7700 buffers (47.0%); 0 WAL file(s) added, 0 removed, 8 recycled; write=0.155 s, sync=0.001 s, total=0.156 s; sync files=25, longest=0.001 s, average=0.001 s; distance=140895 kB, estimate=498225 kB; lsn=0/2ABC8920, redo lsn=0/2ABC8920
+2026-12-24 14:21:35.978 UTC [11297] LOG:  database system is shut down
+ done
+server stopped

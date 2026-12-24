@@ -1,0 +1,7 @@
+goos: linux
+goarch: amd64
+pkg: github.com/badhusha/mobbank-core/tests
+cpu: Intel(R) Xeon(R) 6985P-C
+BenchmarkExecuteTransfer-2   	  213212	      8037 ns/op	    4200 B/op	      35 allocs/op
+PASS
+ok  	github.com/badhusha/mobbank-core/tests	1.893s

@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: mobbank
+      POSTGRES_PASSWORD: mobbank_dev_password
+      POSTGRES_DB: mobbank
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./migrations/001_init.sql:/docker-entrypoint-initdb.d/001_init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mobbank -d mobbank"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      PORT: "8080"
+      STORAGE_MODE: "postgres"
+      DATABASE_URL: "postgres://mobbank:mobbank_dev_password@postgres:5432/mobbank?sslmode=disable"
+      RAIL_TIMEOUT_RATE: "0.0"
+      RAIL_FAILURE_RATE: "0.0"
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  batchworker:
+    build: .
+    entrypoint: ["/app/batchworker"]
+    environment:
+      STORAGE_MODE: "postgres"
+      DATABASE_URL: "postgres://mobbank:mobbank_dev_password@postgres:5432/mobbank?sslmode=disable"
+      WORKER_CONCURRENCY: "8"
+      POLL_INTERVAL_MS: "2000"
+    depends_on:
+      postgres:
+        condition: service_healthy

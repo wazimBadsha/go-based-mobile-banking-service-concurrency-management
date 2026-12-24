@@ -1,0 +1,17 @@
+{
+  "timestamp_utc": "2026-12-24T14:21:03Z",
+  "postgres_version": "PostgreSQL 16.4 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit",
+  "accounts_ingested": 100003,
+  "transfers_ingested": 500000,
+  "ledger_entries_ingested": 1000000,
+  "outbox_events_ingested": 10000,
+  "total_rows_ingested": 1610000,
+  "total_system_float_paise": 10000017500000,
+  "total_system_float_inr_crores": 10000.0175,
+  "total_volume_paise": 137316360560,
+  "total_volume_inr_crores": 137.31636056,
+  "duration_seconds": 27.515725511,
+  "ingestion_rows_per_sec": 58511.99523546519,
+  "zero_negative_accounts": true,
+  "balanced_double_entry": true
+}
